@@ -9,10 +9,13 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         rel="stylesheet">
+
+    <!-- Alpine.js (Loaded first, no defer for reliability in this demo) -->
+    <script src="https://unpkg.com/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+
     <!-- Feather Icons -->
     <script src="https://unpkg.com/feather-icons"></script>
-    <!-- Alpine.js (Without defer to ensure initialization) -->
-    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -27,9 +30,6 @@
                     fontFamily: {
                         sans: ['Outfit', 'sans-serif'],
                         serif: ['Playfair Display', 'serif'],
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
                     }
                 }
             }
@@ -59,18 +59,6 @@
             border-bottom: 1px solid rgba(56, 189, 248, 0.1);
         }
 
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
         .ghl-breakout {
             width: 100vw !important;
             position: relative !important;
@@ -83,23 +71,15 @@
             overflow-x: hidden !important;
         }
 
-        .modal-enter {
-            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-        }
-
-        .modal-enter-start {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-
-        .modal-enter-end {
-            opacity: 1;
-            transform: scale(1);
+        /* Modal Animation Control */
+        .modal-backdrop {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
         }
     </style>
 </head>
 
-<body class="selection:bg-sky-500 selection:text-white" x-data="{ activeService: null, bodyScroll: true }"
+<body class="selection:bg-sky-500 selection:text-white" x-data="{ activeService: null }"
     :class="{ 'overflow-hidden': activeService !== null }">
 
     <div class="ghl-breakout">
@@ -110,7 +90,7 @@
                 <a href="#" class="text-2xl font-serif font-bold tracking-tight text-sky-400 italic">Nova Klean</a>
                 <nav class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
                     <a href="#services" class="hover:text-sky-400 transition-colors">Expertise</a>
-                    <a href="#process" class="hover:text-sky-400 transition-colors">Our Process</a>
+                    <a href="#process" class="hover:text-sky-400 transition-colors">Process</a>
                     <a href="#about" class="hover:text-sky-400 transition-colors">Story</a>
                     <a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a>
                 </nav>
@@ -119,12 +99,12 @@
             <div class="flex items-center gap-6">
                 <a href="tel:+442082440561"
                     class="hidden md:flex items-center gap-2 text-sm font-semibold hover:text-sky-400 transition-colors">
-                    <i data-feather="phone" class="w-4 h-4"></i>
+                    <i data-feather="phone" class="w-4 h-4 text-sky-400"></i>
                     <span>020 8244 0561</span>
                 </a>
                 <a href="#contact"
                     class="bg-sky-500 hover:bg-sky-400 text-slate-900 px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg shadow-sky-500/20">
-                    Book Pickup
+                    Book Now
                 </a>
             </div>
         </header>
@@ -134,7 +114,7 @@
             <section class="relative min-h-screen flex items-center pt-20 px-6 md:px-12 overflow-hidden">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1545670723-196ed0954986?q=80&w=2073&auto=format&fit=crop"
-                        class="w-full h-full object-cover opacity-30 blur-sm scale-110" alt="Nova Klean Interior">
+                        class="w-full h-full object-cover opacity-30 blur-[2px] scale-110" alt="Nova Klean Interior">
                     <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent"></div>
                 </div>
 
@@ -144,27 +124,19 @@
                         Premium Eco-Friendly Care
                     </span>
                     <h1 class="text-5xl md:text-8xl font-serif italic mb-8 leading-[1.1] text-white">
-                        Modern Care for <br /> <span class="text-sky-400 group">Gentle</span> Garments.
+                        Modern Care for <br /> <span class="text-sky-400">Gentle</span> Garments.
                     </h1>
                     <p class="text-xl text-muted max-w-xl mb-10 leading-relaxed">
-                        Nova Klean combines the latest nitrogen-extraction technology with a greener, chemical-free
-                        method
+                        Nova Klean combines nitrogen-extraction technology with a greener, chemical-free method
                         to ensure the highest quality cleaning in Surrey and London.
                     </p>
                     <div class="flex flex-wrap gap-5">
                         <a href="#services"
-                            class="px-10 py-5 bg-sky-500 text-slate-900 font-black rounded-2xl hover:bg-sky-400 transition-all hover:scale-105 shadow-2xl shadow-sky-500/30">
+                            class="px-10 py-5 bg-sky-500 text-slate-950 font-black rounded-2xl hover:bg-sky-400 transition-all hover:scale-105 shadow-2xl shadow-sky-500/30">
                             Explore Services
                         </a>
                         <div class="flex items-center gap-4 px-6 py-4 glass rounded-2xl">
-                            <div class="flex -space-x-3">
-                                <div
-                                    class="w-10 h-10 rounded-full border-2 border-slate-900 bg-sky-500 flex items-center justify-center text-xs font-bold italic">
-                                    5.0</div>
-                                <div
-                                    class="w-10 h-10 rounded-full border-2 border-slate-900 bg-sky-300 flex items-center justify-center text-xs font-bold italic text-slate-900">
-                                    NK</div>
-                            </div>
+                            <i data-feather="award" class="text-sky-400"></i>
                             <div>
                                 <div class="text-sm font-bold">1,400+ Reviews</div>
                                 <div class="text-[10px] text-muted uppercase tracking-widest font-black">Trusted Experts
@@ -173,419 +145,423 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="absolute right-0 bottom-0 top-0 w-1/3 hidden lg:block overflow-hidden pointer-events-none">
-                    <div class="w-full h-full animate-float opacity-40">
-                        <img src="https://images.unsplash.com/photo-1582735689119-c4a1fadf3f4f?q=80&w=1740&auto=format&fit=crop"
-                            class="w-full h-full object-cover rounded-l-[100px]" alt="Garment Care">
-                    </div>
-                </div>
             </section>
 
             <!-- Services Section -->
             <section id="services" class="py-32 px-6 md:px-12 bg-slate-950">
                 <div class="max-w-7xl mx-auto">
-                    <div class="mb-20">
-                        <h2 class="text-4xl md:text-6xl font-serif italic mb-6">Full Service Menu.</h2>
-                        <p class="text-muted max-w-xl">We provide a comprehensive range of services tailored to every
-                            fabric type. Click any card to see full technical details.</p>
+                    <div class="mb-20 text-center">
+                        <h2 class="text-4xl md:text-6xl font-serif italic mb-6">Our Full Expertise.</h2>
+                        <p class="text-muted max-w-2xl mx-auto">We provide the most comprehensive garment and household
+                            care in the region. <strong>Click any card to see full technical details.</strong></p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                         <!-- 1. Dry Cleaning -->
-                        <div @click="activeService = 'dry-clean'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative overflow-hidden">
+                        <div x-on:click="activeService = 'dry-clean'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-100 group-hover:-translate-y-2 transition-all">
-                                <i data-feather="arrow-up-right" class="w-8 h-8 text-sky-400"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="check-circle" class="w-6 h-6"></i>
                             </div>
-                            <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="check-circle" class="w-8 h-8"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-4">Dry Cleaning</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Suits, shirts, wedding dresses, and ties.
-                                Highest quality in Surrey.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Dry Cleaning</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Suits, shirts, wedding dresses, and
+                                delicate ties. Nitrogen-refill tech.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
                         <!-- 2. Wet Cleaning -->
-                        <div @click="activeService = 'wet-clean'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <div x-on:click="activeService = 'wet-clean'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="droplet" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="droplet" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Wet Cleaning</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">A cleaner, greener method using
-                                biodegradable detergents for sensitive fabrics.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Wet Cleaning</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Greener, biodegradable method for
+                                exceptionally sensitive items.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
                         <!-- 3. Bridal & Evening -->
-                        <div @click="activeService = 'bridal'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <div x-on:click="activeService = 'bridal'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="heart" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="heart" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Bridal & Evening</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Specialized preservation for wedding
-                                gowns and intricate evening wear.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Bridal & Evening</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Museum-quality preservation for wedding
+                                gowns and vintage lace.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
-                        <!-- 4. Suede & Leather -->
-                        <div @click="activeService = 'leather'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <!-- 4. Repairs & Alterations -->
+                        <div x-on:click="activeService = 'alterations'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="sun" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="scissors" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Suede & Leather</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Expert cleaning for animal skins, fur,
-                                and delicate suede garments.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Alterations</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Expert on-site tailoring, resizing, and
+                                zip replacements.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
-                        <!-- 5. Repairs & Alterations -->
-                        <div @click="activeService = 'alterations'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <!-- 5. Suede & Leather -->
+                        <div x-on:click="activeService = 'leather'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="scissors" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="sun" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Alterations</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Expert tailoring, zip replacements, and
-                                size adjustments on-site.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Suede & Leather</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Specialist cleaning for fur, skins, and
+                                delicate suede items.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
                         <!-- 6. Service Wash -->
-                        <div @click="activeService = 'service-wash'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <div x-on:click="activeService = 'service-wash'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="refresh-cw" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="refresh-cw" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Service Wash</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Wash, dry, and fold service. Ideal for
-                                managing your busy lifestyle.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Service Wash</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Wash, dry, and fold. Ultimate convenience
+                                for busy lives.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
-                        <!-- 7. Curtains & Upholstery -->
-                        <div @click="activeService = 'upholstery'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <!-- 7. Upholstery & Curtains -->
+                        <div x-on:click="activeService = 'upholstery'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="airplay" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="airplay" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Upholstery</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Deep cleaning for heavy fabrics, rugs,
-                                and household items.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Upholstery</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Deep cleaning for rugs, curtains, and
+                                heavy household items.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
                         <!-- 8. Shirt Service -->
-                        <div @click="activeService = 'shirts'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <div x-on:click="activeService = 'shirts'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="user" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="user" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Shirt Service</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Professional laundry and machine pressing
-                                for a crisp finish every time.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Shirt Service</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Executive laundry and machine pressing
+                                for a crisp finish.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
 
                         <!-- 9. Household Linen -->
-                        <div @click="activeService = 'linen'"
-                            class="glass p-10 rounded-[40px] hover:bg-slate-900 transition-all cursor-pointer group relative">
+                        <div x-on:click="activeService = 'linen'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
                             <div
-                                class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
-                                <i data-feather="layers" class="w-8 h-8"></i>
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="layers" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-2xl font-bold mb-4">Household Linen</h3>
-                            <p class="text-muted text-sm leading-relaxed mb-6">Bed sheets, table linen, and duvet
-                                cleaning for a hotel-fresh feel at home.</p>
-                            <span class="text-sky-400 text-xs font-black uppercase tracking-widest">Read More</span>
+                            <h3 class="text-xl font-bold mb-3 text-white">Linen Care</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Sheets, pillowcases, and duvets returned
+                                hotel-soft.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
+                        </div>
+
+                        <!-- 10. Dying Service -->
+                        <div x-on:click="activeService = 'dying'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
+                            <div
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="palette" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Dying Service</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Full garment dying service to restore or
+                                change fabric color.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
+                        </div>
+
+                        <!-- 11. Carpet & Rugs -->
+                        <div x-on:click="activeService = 'carpet'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
+                            <div
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="home" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Carpet Care</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Deep extraction and sanitization for rugs
+                                and carpets.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
+                        </div>
+
+                        <!-- 12. Shoe Repair -->
+                        <div x-on:click="activeService = 'shoes'"
+                            class="glass p-8 rounded-[32px] hover:bg-slate-900 transition-all cursor-pointer group border-sky-500/10 hover:border-sky-500/40">
+                            <div
+                                class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-sky-500 group-hover:text-slate-900 transition-all">
+                                <i data-feather="wind" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Shoe Repair</h3>
+                            <p class="text-muted text-xs leading-relaxed mb-6">Expert cleaning and restoration for your
+                                premium footwear.</p>
+                            <span
+                                class="text-sky-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-1 group-hover:underline">
+                                Details <i data-feather="plus" class="w-3 h-3"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Process Section -->
-            <section id="process" class="py-32 px-6 md:px-12">
-                <div class="max-w-7xl mx-auto">
-                    <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-10">
-                        <div class="max-w-xl">
-                            <span
-                                class="text-sky-400 font-black uppercase text-xs tracking-widest mb-4 block">Engineered
-                                Perfection</span>
-                            <h2 class="text-4xl md:text-6xl font-serif italic text-white leading-tight">Superior Quality
-                                via Technology.</h2>
+            <!-- Process Grid -->
+            <section id="process" class="py-32 px-6 md:px-12 bg-slate-900/50">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <span class="text-sky-400 font-black uppercase text-xs tracking-widest mb-6 block">Our Secret
+                            Sauce</span>
+                        <h2 class="text-4xl md:text-6xl font-serif italic text-white mb-8">Nitrogen-Extraction
+                            Perfection.</h2>
+                        <p class="text-lg text-muted leading-relaxed mb-8">Unlike standard cleaners, Nova Klean uses
+                            advanced machinery that removes 90%+ of oxygen from the drum, replacing it with Nitrogen.
+                            This prevents fabric oxidation and preserves brand-new color vibrancy.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 text-white font-bold"><i data-feather="check"
+                                    class="text-sky-400"></i> Pre-Inspection & Computer Tagging</div>
+                            <div class="flex items-center gap-4 text-white font-bold"><i data-feather="check"
+                                    class="text-sky-400"></i> Specialist Spotting (20+ Products)</div>
+                            <div class="flex items-center gap-4 text-white font-bold"><i data-feather="check"
+                                    class="text-sky-400"></i> Museum-Quality Hand-Finishing</div>
                         </div>
-                        <p class="text-muted max-w-md">Our nitrogen-based extraction process removes 90% of oxygen from
-                            the drum to ensure the ultimate clean and fabric protection.</p>
                     </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-                        <div class="glass p-8 rounded-3xl">
-                            <div class="text-sky-500/30 text-4xl font-black mb-6">01</div>
-                            <h4 class="font-bold mb-3 text-white">Pre-Inspection</h4>
-                            <p class="text-xs text-muted leading-relaxed">Checking for tears, loose buttons and
-                                pre-spotting stains. Every garment is computer tagged.</p>
-                        </div>
-                        <div class="glass p-8 rounded-3xl">
-                            <div class="text-sky-500/30 text-4xl font-black mb-6">02</div>
-                            <h4 class="font-bold mb-3 text-white">Spotting</h4>
-                            <p class="text-xs text-muted leading-relaxed">Trained eye matches 20+ specialized products
-                                to your specific fabric and stain type.</p>
-                        </div>
-                        <div class="glass p-8 rounded-3xl border-sky-500/30">
-                            <div class="text-sky-400 text-4xl font-black mb-6">03</div>
-                            <h4 class="font-bold mb-3 text-white">Dry Cleaning</h4>
-                            <p class="text-xs text-muted leading-relaxed">Sorted by color and fabric. Nitrogen-refill
-                                process prevents oxidation during the cycle.</p>
-                        </div>
-                        <div class="glass p-8 rounded-3xl">
-                            <div class="text-sky-500/30 text-4xl font-black mb-6">04</div>
-                            <h4 class="font-bold mb-3 text-white">Finishing</h4>
-                            <p class="text-xs text-muted leading-relaxed">Professional pressing for collars and perfect
-                                creases. Every item is hand-finished.</p>
-                        </div>
-                        <div class="glass p-8 rounded-3xl">
-                            <div class="text-sky-500/30 text-4xl font-black mb-6">05</div>
-                            <h4 class="font-bold mb-3 text-white">Quality Control</h4>
-                            <p class="text-xs text-muted leading-relaxed">Final human inspection. We ensure everything
-                                is as perfect as it can possibly be.</p>
-                        </div>
+                    <div class="glass p-4 rounded-3xl relative">
+                        <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?q=80&w=2071&auto=format&fit=crop"
+                            class="rounded-2xl" alt="Process details">
                     </div>
                 </div>
             </section>
 
             <!-- Contact Section -->
             <section id="contact" class="py-32 px-6 md:px-12 bg-slate-950">
-                <div class="max-w-6xl mx-auto glass rounded-[50px] p-10 md:p-20 flex flex-col lg:flex-row gap-20">
+                <div class="max-w-6xl mx-auto glass rounded-[40px] p-8 md:p-16 flex flex-col lg:flex-row gap-16">
                     <div class="flex-1">
-                        <h2 class="text-3xl md:text-5xl font-serif italic mb-8">Ready to Look Your Best?</h2>
-                        <div class="space-y-8 text-white">
-                            <div class="flex items-center gap-6">
-                                <div
-                                    class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center shrink-0">
-                                    <i data-feather="map-pin" class="text-sky-400"></i>
-                                </div>
-                                <p class="text-muted font-medium">1 Tulse Hill, London SW2 2TH</p>
-                            </div>
-                            <div class="flex items-center gap-6">
-                                <div
-                                    class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center shrink-0">
-                                    <i data-feather="phone-call" class="text-sky-400"></i>
-                                </div>
-                                <p class="text-muted font-medium">020 8244 0561</p>
-                            </div>
-                            <div class="flex items-center gap-6">
-                                <div
-                                    class="w-12 h-12 bg-sky-500/10 rounded-xl flex items-center justify-center shrink-0">
-                                    <i data-feather="clock" class="text-sky-400"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-bold">Mon - Fri: 8:00 AM - 5:30 PM</p>
-                                    <p class="text-xs text-muted">Saturday: 8:30 AM - 5:00 PM</p>
-                                </div>
-                            </div>
+                        <h2 class="text-3xl md:text-5xl font-serif italic mb-6">The Nova Promise.</h2>
+                        <p class="text-muted mb-8 mb-12">"Our real job is not just to clean your clothes, our real job
+                            is to make you look and feel good."</p>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4 text-sky-400"><i data-feather="map-pin"></i> 1 Tulse
+                                Hill, London SW2 2TH</div>
+                            <div class="flex items-center gap-4 text-sky-400"><i data-feather="phone-call"></i> 020 8244
+                                0561</div>
+                            <div class="text-sm text-muted">Mon-Fri: 8:00–17:30 | Sat: 8:30–17:00</div>
                         </div>
                     </div>
-
-                    <div class="lg:w-[450px]">
-                        <form class="space-y-5">
-                            <input type="text" placeholder="Full Name"
-                                class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-sky-500 transition-all font-bold text-white placeholder-slate-500">
+                    <div class="lg:w-[400px]">
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Your Name"
+                                class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white">
                             <input type="tel" placeholder="Phone Number"
-                                class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-sky-500 transition-all font-bold text-white placeholder-slate-500">
-                            <textarea placeholder="Services required or items to clean..." rows="4"
-                                class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-sky-500 transition-all font-bold text-white placeholder-slate-500"></textarea>
-                            <button
-                                class="w-full py-5 bg-sky-500 text-slate-950 font-black rounded-2xl hover:bg-sky-400 shadow-xl shadow-sky-500/20 transition-all uppercase tracking-widest text-sm">
-                                Request Priority Pickup
-                            </button>
+                                class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white">
+                            <button type="button"
+                                class="w-full py-4 bg-sky-500 text-slate-900 font-black rounded-xl hover:bg-sky-400">Request
+                                Priority Pickup</button>
                         </form>
                     </div>
                 </div>
             </section>
         </main>
-
-        <footer
-            class="py-12 text-center text-muted font-medium border-t border-white/5 text-xs uppercase tracking-widest">
-            &copy; 2026 Nova Klean Dry Cleaners. Serving Surrey & London.
-        </footer>
     </div>
 
-    <!-- Modals (Alpine.js) -->
-    <template x-if="activeService !== null">
-        <div class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-950/90 backdrop-blur-xl"
-            x-transition:enter="modal-enter" x-init="document.body.style.overflow = 'hidden'"
-            @keydown.escape.window="activeService = null; document.body.style.overflow = 'auto'">
-            <div @click.away="activeService = null; document.body.style.overflow = 'auto'"
-                class="bg-slate-900 border border-white/10 w-full max-w-2xl rounded-[40px] p-10 md:p-16 relative shadow-2xl overflow-y-auto max-h-[90vh]">
-                <button @click="activeService = null; document.body.style.overflow = 'auto'"
-                    class="absolute top-8 right-8 text-muted hover:text-white transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
+    <!-- Modal Backdrop Overlay (Always present, but toggled via Alpine) -->
+    <div x-show="activeService !== null" x-cloak
+        class="fixed inset-0 z-[100] modal-backdrop flex items-center justify-center p-6" x-transition.opacity>
 
-                <!-- 1. Dry Cleaning Detail -->
-                <div x-show="activeService === 'dry-clean'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Specialist
-                        Dry Cleaning</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Premium Garment Care</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>We dry clean everything which includes wedding dresses to clothing such as suits, shirts,
-                            ties and skirts. We clean all types of material such as silk, polyester, cotton, and rayon;
-                            and even leather, fur, and other animal skins. We also do stain removal for stubborn stains.
-                        </p>
-                        <p>Nova Klean also take great pride in the fact that they use the latest in dry cleaning
-                            technology. All of the machine are current models. This mean Nova Klean give the highest
-                            quality dry cleaning in Surrey.</p>
-                        <div class="p-6 bg-white/5 rounded-3xl border border-white/5 mt-8">
-                            <h4 class="text-sky-400 font-bold mb-2">Quality Guarantee</h4>
-                            <p class="text-sm">90%+ oxygen extraction using nitrogen refill process ensures your fabrics
-                                never oxidize or fade during the clean.</p>
-                        </div>
-                    </div>
-                </div>
+        <!-- Modal Content Container -->
+        <div x-show="activeService !== null" @click.away="activeService = null"
+            class="bg-slate-900 border border-white/10 w-full max-w-2xl rounded-[32px] p-8 md:p-12 relative shadow-2xl overflow-y-auto max-h-[85vh]"
+            x-transition.scale.95>
 
-                <!-- 2. Wet Cleaning Detail -->
-                <div x-show="activeService === 'wet-clean'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Eco
-                        Excellence</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Greener Wet Cleaning</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>We believe in providing a "cleaner, greener method." Our advanced wet-cleaning system uses
-                            water and specialized biodegradable detergents instead of harsh standard chemicals.</p>
-                        <p>This process is exceptionally gentle on delicate fibers and safer for your skin and the
-                            environment, while providing a deeper clean than traditional methods.</p>
-                    </div>
-                </div>
+            <!-- Close Button -->
+            <button @click="activeService = null" class="absolute top-6 right-6 text-muted hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
 
-                <!-- 3. Bridal Detail -->
-                <div x-show="activeService === 'bridal'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Heritage
-                        Preservation</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Bridal & Evening Wear</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>Your wedding gown is a treasure. We take great pride in our specialized preservation methods.
-                            Every dress is hand-inspected for intricate beadwork, lace, and hidden stains.</p>
-                        <p>Using our state-of-the-art machines and hand-finishing techniques, we ensure your garments
-                            are returned in museum-quality condition.</p>
-                    </div>
-                </div>
-
-                <!-- 4. Suede & Leather Detail -->
-                <div x-show="activeService === 'leather'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Material
-                        Masters</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Leather, Suede & Fur</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>Cleaning animal skins requires deep chemical knowledge. We clean everything from heavy
-                            leather jackets to delicate suede skirts and fur coats.</p>
-                        <p>Our spotters use from 20+ specialized products to treat stains without drying out the natural
-                            oils in the material, followed by professional oil-balancing treatments.</p>
-                    </div>
-                </div>
-
-                <!-- 5. Alterations Detail -->
-                <div x-show="activeService === 'alterations'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Bespoke
-                        Tailoring</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Repairs & Alterations</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>Remember, our job is not just to clean your clothes, our real job is to make you look and
-                            feel good. Our on-site tailoring team handles everything from simple hem adjustments to
-                            complex resizing.</p>
-                        <p>We check for tears, wear, and loose or missing buttons as part of every service. All repairs
-                            are hand-finished to ensure perfect seam integrity.</p>
-                    </div>
-                </div>
-
-                <!-- 6. Service Wash Detail -->
-                <div x-show="activeService === 'service-wash'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Lifestyle
-                        Management</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Wash, Dry & Fold</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>We provide a service that saves your valuable time. Ideal for busy professionals, our "Wash,
-                            Dry & Fold" provides total convenience.</p>
-                        <p>Garments are sorted by color, washed with premium detergents, professionally dried, and
-                            returned neatly folded and ready for your wardrobe.</p>
-                    </div>
-                </div>
-
-                <!-- 7. Upholstery Detail -->
-                <div x-show="activeService === 'upholstery'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Home
-                        Care</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Curtains, Rugs & Upholstery</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>Home fabrics act as filters for dust and allergens. We use high-suction industrial equipment
-                            to deep clean rugs and heavy curtains.</p>
-                        <p>Every item is returned pressed and sanitized. We also offer a specialized dying service to
-                            bring faded household fabrics back to life.</p>
-                    </div>
-                </div>
-
-                <!-- 8. Shirt Service Detail -->
-                <div x-show="activeService === 'shirts'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Executive
-                        Crisp</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">The Professional Shirt</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>A perfectly pressed shirt is the mark of a professional. Our shirt service includes
-                            pre-treatment of collars and cuffs followed by professional machine pressing.</p>
-                        <p>Wrinkles are eliminated, and all garments are hand-finished to ensure they meet our rigorous
-                            executive standards.</p>
-                    </div>
-                </div>
-
-                <!-- 9. Linen Detail -->
-                <div x-show="activeService === 'linen'">
-                    <span
-                        class="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] mb-4 block underline decoration-sky-500/30 underline-offset-8">Luxury
-                        Sleep</span>
-                    <h2 class="text-4xl font-serif italic text-white mb-8">Household Linen</h2>
-                    <div class="space-y-6 text-muted leading-relaxed text-lg">
-                        <p>We handle bed sheets, pillowcases, and duvet covers using specialized large-drum machines to
-                            prevent bunching. Your linen is returned hotel-crisp and perfectly folded.</p>
-                    </div>
-                </div>
-
-                <div class="mt-12 flex items-center justify-between border-t border-white/5 pt-10">
-                    <button @click="activeService = null; document.body.style.overflow = 'auto'"
-                        class="font-bold text-sky-400 uppercase tracking-widest text-xs">Back to Menu</button>
-                    <a href="#contact" @click="activeService = null; document.body.style.overflow = 'auto'"
-                        class="bg-sky-500 text-slate-950 px-8 py-3 rounded-xl font-black text-sm uppercase">Quick
-                        Booking</a>
+            <!-- 1. Dry Cleaning -->
+            <div x-show="activeService === 'dry-clean'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Dry Cleaning Excellence</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>We dry clean everything which includes wedding dresses to clothing such as suits, shirts, ties
+                        and skirts. We clean all types of material such as silk, polyester, cotton, and rayon; and even
+                        leather, fur, and other animal skins.</p>
+                    <p>Nova Klean also take great pride in the fact that they use the latest in dry cleaning technology.
+                        All of the machine are current models. This mean Nova Klean give the highest quality dry
+                        cleaning in Surrey.</p>
                 </div>
             </div>
+
+            <!-- 2. Wet Cleaning -->
+            <div x-show="activeService === 'wet-clean'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">The Green Method</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>We believe in providing a "cleaner, greener method." Our advanced wet-cleaning system uses water
+                        and specialized biodegradable detergents instead of harsh standard chemicals.</p>
+                    <p>This process is exceptionally gentle on delicate fibers and safer for your skin and the
+                        environment, while providing a deeper clean than traditional methods.</p>
+                </div>
+            </div>
+
+            <!-- 3. Bridal -->
+            <div x-show="activeService === 'bridal'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Bridal Preservation</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>We dry clean everything which includes wedding dresses to clothing such as suits/skirts. We take
+                        great pride in the fact that we use the latest in dry cleaning technology.</p>
+                    <p>We check for tears, wearing, loose or missing buttons and mark for existing stains for
+                        pre-spotting. Every garment is computer tagged for identification.</p>
+                </div>
+            </div>
+
+            <!-- 4. Alterations -->
+            <div x-show="activeService === 'alterations'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Finishing & Repairs</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>We have the best Finishers when comes to dry cleaning cloths. Remember, our job is not to just
+                        clean your clothes, our real job is to make you look and feel good.</p>
+                    <p>Collars are Professionally pressed and all required creases are done properly. Wrinkles are
+                        eliminated. All garments are hand-finished.</p>
+                </div>
+            </div>
+
+            <!-- 5. Leather -->
+            <div x-show="activeService === 'leather'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Specialist Leather</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>We clean all types of material such as silk, polyester, cotton, and rayon; and even leather, fur,
+                        and other animal skins.</p>
+                    <p>Our trained Staff eye of the spotter has to fully understand which of twenty plus products to use
+                        on the garment and what degree of steam and vacuum is required.</p>
+                </div>
+            </div>
+
+            <!-- 6. Service Wash -->
+            <div x-show="activeService === 'service-wash'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Wash, Dry & Fold</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>We provide a service that saves your valuable time and a means to manage your busy lifestyle. Dry
+                        & Fold service provides you an easy option "We will wash, dry and fold them for you".</p>
+                </div>
+            </div>
+
+            <!-- 7. Upholstery -->
+            <div x-show="activeService === 'upholstery'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Household Care</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>Specialized deep cleaning for curtains, upholstery, and household items. We use
+                        nitrogen-extraction technology to ensure no fading of colors.</p>
+                </div>
+            </div>
+
+            <!-- 8. Shirts -->
+            <div x-show="activeService === 'shirts'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold"> Shirt Service</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>Professionally washed and hand-finished for that crisp executive look. Collars are pressed to
+                        perfection and wrinkles are eliminated.</p>
+                </div>
+            </div>
+
+            <!-- 9. Linen -->
+            <div x-show="activeService === 'linen'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Linen Care</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>Specialized cleaning for duvets and household linen. We ensure the highest quality dry cleaning
+                        for all your bedroom fabrics.</p>
+                </div>
+            </div>
+
+            <!-- 10. Dying -->
+            <div x-show="activeService === 'dying'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Dying Service</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>We offer a professional dying service for garments that need a new lease of life or a fresh color
+                        change. All materials handled with expert care.</p>
+                </div>
+            </div>
+
+            <!-- 11. Carpet -->
+            <div x-show="activeService === 'carpet'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Carpet & Rugs</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>Deep extraction cleaning for all types of rugs and carpets. We use 20+ products tailored to the
+                        degree of soil and fabric content.</p>
+                </div>
+            </div>
+
+            <!-- 12. Shoes -->
+            <div x-show="activeService === 'shoes'">
+                <h2 class="text-3xl font-serif italic text-sky-400 mb-6 font-bold">Shoe Restoration</h2>
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>Expert cleaning and restoration for premium footwear. We handle all animal skins including
+                        leather and suede with specialist oils.</p>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-8 border-t border-white/5 flex justify-between">
+                <button @click="activeService = null"
+                    class="text-sky-400 font-bold text-xs uppercase tracking-widest">Back</button>
+                <a href="#contact" @click="activeService = null"
+                    class="bg-sky-500 text-slate-900 px-6 py-2 rounded-xl text-xs font-black uppercase">Book Now</a>
+            </div>
         </div>
-    </template>
+    </div>
 
     <script>
         // Init Icons
-        feather.replace();
+        document.addEventListener('DOMContentLoaded', () => {
+            feather.replace();
+        });
 
         // Navbar Scroll effect
         window.addEventListener('scroll', () => {
@@ -612,7 +588,6 @@
                 parent = parent.parentElement;
             }
             document.documentElement.style.backgroundColor = '#0F172A';
-            document.body.style.backgroundColor = '#0F172A';
         })();
     </script>
 </body>
